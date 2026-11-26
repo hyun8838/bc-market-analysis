@@ -24,7 +24,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 FIGS = Path(os.environ.get("BC_FIG_DIR", ROOT / "figs"))
-FIGS.mkdir(exist_ok=True)
+FIGS.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({"font.family": "AppleGothic", "axes.unicode_minus": False,
                      "figure.facecolor": "white", "savefig.facecolor": "white"})
 INK, FOCUS, REF = "#243447", "#176b87", "#aebcc7"
@@ -53,10 +53,10 @@ def _case_comparison(path, title, panels, note):
     fig.savefig(FIGS / path, dpi=175, bbox_inches="tight", pad_inches=.25)
     plt.close(fig)
 
-CASE_COMPARISONS = {'구룡포시장': ['fig_v4_1b_guryongpo_distance.png',
+CASE_COMPARISONS = {'구룡포시장': ['fig_1b_guryongpo_distance.png',
            '구룡포시장 · 거리·접근',
-           [('쇼핑 OD 중 10km 이상 출발', ['구룡포', '외곽형 평균', '전국 평균'], [80.5, 71.2, 29.3], '%'),
-            ('전 목적 OD 가중 접근시간', ['구룡포', '외곽형 평균', '전국 평균'], [82.6, 63.7, 36.1], '분')],
+           [('쇼핑 OD 중 10km 이상 출발', ['구룡포', '외곽형 평균', '전국 평균'], [80.5, 70.7, 29.0], '%'),
+            ('전 목적 OD 가중 접근시간', ['구룡포', '외곽형 평균', '전국 평균'], [82.6, 63.5, 35.9], '분')],
            '출발지 거리는 일반일 38일, 행정동 중심점 간 직선거리 · 접근시간은 연휴 포함 45일, 도착 인원 가중 이동시간']}
 
 def plot_case_comparison(case):
@@ -74,8 +74,8 @@ PURPOSE = {
 }
 PURPOSE_COLORS = {"귀가": BLUE, "쇼핑여가": ORANGE, "여행": "#4f8a5b"}
 PURPOSE_FIGURES = {
-    "구룡포시장": ("fig_v4_1a_guryongpo_purpose.png", ["여행"]),
-    "국제시장권": ("fig_v4_4a_international_purpose.png", ["쇼핑여가"]),
+    "구룡포시장": ("fig_1a_guryongpo_purpose.png", ["여행"]),
+    "국제시장권": ("fig_4a_international_purpose.png", ["쇼핑여가"]),
 }
 OTHER_GRAYS = ["#c9d2d9", "#b5c0c8", "#dbe1e6", "#a6b3bd", "#e6eaee"]
 
@@ -108,8 +108,8 @@ def plot_purpose(case):
 
 def plot_type_counts(counts=None):
     """유형별 시장 수 그림을 저장한다."""
-    counts = counts or {"외곽형": 204, "독립 근린형": 255,
-                        "주거 귀가형": 266, "쇼핑 밀집형": 105}
+    counts = counts or {"외곽형": 206, "독립 근린형": 221,
+                        "주거 귀가형": 311, "쇼핑 밀집형": 131}
     names = list(counts)
     values = list(counts.values())
     fig, ax = plt.subplots(figsize=(10.5, 3.7), constrained_layout=True)
@@ -122,41 +122,41 @@ def plot_type_counts(counts=None):
     for bar, value in zip(bars, values):
         ax.text(value + 7, bar.get_y() + bar.get_height() / 2, f"{value}곳", va="center", fontsize=11)
     ax.set_title("시장 유형 분포", loc="left", fontsize=15, fontweight="bold", color=INK)
-    fig.savefig(FIGS / "fig_v4_0_type_counts.png", dpi=175, bbox_inches="tight", pad_inches=.25)
+    fig.savefig(FIGS / "fig_0_type_counts.png", dpi=175, bbox_inches="tight", pad_inches=.25)
     plt.close(fig)
 
-# 공개 가능한 저장 요약값. 비공개 OD/STAY 원자료의 재집계값은 아니다.
+# 공개 가능한 저장 요약값 (06 집계로 계산, 원자료는 포함하지 않음)
 STAY = pd.DataFrame([{'case': '중마시장',
   'case_label': '중마',
   'metric': '귀가 목적 STAY',
   'case_share': 0.7772841059988385,
-  'national_market_row_mean': 0.6503731192832142,
-  'national_valid_market_rows': 830,
-  'source_snapshot': 'a1_stay_purpose_mix.csv',
+  'national_market_row_mean': 0.6512309388884233,
+  'national_valid_market_rows': 869,
+  'source_snapshot': 'stay_purpose_hourly.csv',
   'scope': '2023-09-01~2023-10-15 중 일반일 38일; 전목적 STAY 시간별 인원 합의 목적 구성비'},
  {'case': '중마시장',
   'case_label': '중마',
   'metric': '쇼핑여가 목적 STAY',
   'case_share': 0.0071260744014798,
-  'national_market_row_mean': 0.0372771102023517,
-  'national_valid_market_rows': 830,
-  'source_snapshot': 'a1_stay_purpose_mix.csv',
+  'national_market_row_mean': 0.03646223324105276,
+  'national_valid_market_rows': 869,
+  'source_snapshot': 'stay_purpose_hourly.csv',
   'scope': '2023-09-01~2023-10-15 중 일반일 38일; 전목적 STAY 시간별 인원 합의 목적 구성비'},
  {'case': '국제시장권',
   'case_label': '광복동',
   'metric': '쇼핑여가 목적 STAY',
   'case_share': 0.2757356083427678,
-  'national_market_row_mean': 0.0372771102023516,
-  'national_valid_market_rows': 830,
-  'source_snapshot': 'a1_hdong_time_purpose_profile.csv',
+  'national_market_row_mean': 0.03646223324105276,
+  'national_valid_market_rows': 869,
+  'source_snapshot': 'stay_purpose_hourly.csv',
   'scope': '2023-09-01~2023-10-15 중 일반일 38일; 전목적 STAY 시간별 인원 합의 목적 구성비'},
  {'case': '국제시장권',
   'case_label': '광복동',
   'metric': '쇼핑여가 목적 STAY 중 60대 이상',
   'case_share': 0.2497139884578453,
-  'national_market_row_mean': 0.1770037150134049,
-  'national_valid_market_rows': 813,
-  'source_snapshot': 'a1_hdong_time_purpose_profile.csv',
+  'national_market_row_mean': 0.1740181132011425,
+  'national_valid_market_rows': 863,
+  'source_snapshot': 'stay_shop_hourly.csv',
   'scope': '2023-09-01~2023-10-15 중 일반일 38일; 쇼핑여가 목적 STAY 시간별 인원 합의 연령 구성비'}])
 HOUR = pd.DataFrame([{'case': '구룡포시장', 'measure': '도착 OD 전체', 'daytype': '주말', 'hour': 8, 'hour_share': 0.01163113, 'observed_days': 12},
  {'case': '구룡포시장', 'measure': '도착 OD 전체', 'daytype': '주말', 'hour': 9, 'hour_share': 0.0348934, 'observed_days': 12},
@@ -660,14 +660,14 @@ WEEK = pd.DataFrame([{'case': '구룡포시장', 'measure': '여행 목적 체�
  {'case': '중마시장', 'measure': '체류 STAY 전체', 'day_of_week': 5, 'daily_index': 97.011643, 'observed_days': 6},
  {'case': '중마시장', 'measure': '체류 STAY 전체', 'day_of_week': 6, 'daily_index': 98.153323, 'observed_days': 6}])
 TIME_FIGURES = {
-    "구룡포시장": "fig_v4_1c_guryongpo_time_weekday.png",
-    "중마시장": "fig_v4_2c_jungma_time_weekday.png",
+    "구룡포시장": "fig_1c_guryongpo_time_weekday.png",
+    "중마시장": "fig_2c_jungma_time_weekday.png",
 }
 TIME_PANELS = {
     "구룡포시장": "도착 OD 전체",
     "중마시장": "쇼핑여가 목적 도착 OD",
 }
-WEEKEND_RATIO_NATIONAL = {"도착 OD 전체": 1.03, "여행 목적 체류 STAY": 1.88}
+WEEKEND_RATIO_NATIONAL = {"도착 OD 전체": 1.02, "여행 목적 체류 STAY": 1.88}
 JUNGMA_DAILY_SHOPPING = {"평일": 123.1, "주말": 80.5}
 
 
@@ -753,8 +753,8 @@ COLORS = {
     "쇼핑 밀집형": "#c99d5b",
 }
 
-SILLIM_MARKETS = {"관악신사시장": ("신사동", "1162068500"), "관악종합시장": ("신원동", "1162065500"),
-                  "신림현대종합상가": ("서림동", "1162066500"), "우림시장": ("난곡동", "1162077500")}
+SILLIM_MARKETS = {"관악신사시장": ("신사동", "1162068500"), "신림현대종합상가": ("서림동", "1162066500"),
+                  "신림중앙시장": ("조원동", "1162072500")}
 
 REPRESENTATIVES = {
     "구룡포": ("시장명", ["구룡포시장"]),
@@ -771,9 +771,9 @@ def plot_pca(scores_path, classified_path, features_path, output_path):
     ]
     data = scores.merge(labels[["market_uid", "유형"]], on="market_uid", validate="one_to_one")
     data = data.merge(features, on="market_uid", validate="one_to_one")
-    assert len(data) == 830 and data["유형"].notna().all()
+    assert len(data) == 869 and data["유형"].notna().all()
     assert data["유형"].value_counts().to_dict() == {
-        "외곽형": 204, "독립 근린형": 255, "주거 귀가형": 266, "쇼핑 밀집형": 105
+        "외곽형": 206, "독립 근린형": 221, "주거 귀가형": 311, "쇼핑 밀집형": 131
     }
     coordinates = PCA(n_components=3, random_state=0).fit(
         data[scores.columns.drop("market_uid")].to_numpy()
@@ -801,7 +801,7 @@ def plot_pca(scores_path, classified_path, features_path, output_path):
                "신림 시장권": (8, -12), "국제시장권": (8, 8)}
     for name, (key, value) in REPRESENTATIVES.items():
         group = data[data[key].isin(value)]
-        assert len(group) == {"국제시장권": 4, "신림 시장권": 4}.get(name, 1), (name, len(group))
+        assert len(group) == {"국제시장권": 4, "신림 시장권": 3}.get(name, 1), (name, len(group))
         left.scatter(group.PC1, group.PC2, s=82, facecolors="none",
                      edgecolors="#1d2831", linewidths=1.4, zorder=5)
         right.scatter(group.PC1, group.PC2, group.PC3, s=55, facecolors="none",
@@ -823,7 +823,7 @@ def plot_pca(scores_path, classified_path, features_path, output_path):
     left.legend(frameon=False, fontsize=10, loc="best")
     right.view_init(elev=22, azim=45)
     right.set_box_aspect((1.1, 1.0, .75))
-    fig.suptitle("전국 830개 전통시장의 4유형", fontsize=17, fontweight="bold", x=.04, y=.97, ha="left")
+    fig.suptitle("전국 869개 전통시장의 4유형", fontsize=17, fontweight="bold", x=.04, y=.97, ha="left")
     fig.subplots_adjust(left=.055, right=.98, bottom=.17, top=.87, wspace=.12)
     fig.text(.04, .045, "5개 지표 묶음의 결합 점수를 PCA로 투영 · 원은 대표 시장(권) · 유형 배정은 30차원 결합 점수 기준",
              fontsize=9, color="#50606d")
@@ -877,9 +877,9 @@ def sillim(features, boundaries, centroids, html_dir):
     lons, lats = zip(*all_points)
     m.fit_bounds([[min(lats), min(lons)], [max(lats), max(lons)]], padding=(16, 16))
     legend = ('<span style="color:#176b87">●</span> 분석 대상 시장　'
-              '<span style="color:#c68c40">■</span> 시장 소재 4개 동')
-    map_card(m, "신림 시장권 · 시장 4곳과 소재 행정동", legend)
-    path = html_dir / "fig_v4_3b_sillim_map.html"
+              '<span style="color:#c68c40">■</span> 시장 소재 3개 동')
+    map_card(m, "신림 시장권 · 시장 3곳과 소재 행정동", legend)
+    path = html_dir / "fig_3b_sillim_map.html"
     m.save(str(path))
     return path
 
@@ -928,7 +928,7 @@ def jungma(features, boundaries, centroids, html_dir):
               '<span style="color:#176b87">●</span> 다른 등록 시장　'
               '<span style="color:#c68c40">■</span> 근처 3개 동　--- 반경 3km')
     map_card(m, "중마시장 · 근처 3개 동과 반경 3km", legend)
-    path = html_dir / "fig_v4_2b_jungma_map.html"
+    path = html_dir / "fig_2b_jungma_map.html"
     m.save(str(path))
     return path
 
@@ -940,7 +940,7 @@ def plot_jungma_nearby(map_png):
     ax_map, ax = fig.add_subplot(gs[:, 0]), fig.add_subplot(gs[1, 1])
     ax_map.imshow(plt.imread(str(map_png)))
     ax_map.axis("off")
-    names, values = ["중마", "전국 평균"], [84.7, 16.3]
+    names, values = ["중마", "전국 평균"], [84.5, 14.7]
     bars = ax.barh(range(2), values, color=[FOCUS, REF], height=.55)
     ax.set_yticks(range(2))
     ax.set_yticklabels(names)
@@ -954,7 +954,7 @@ def plot_jungma_nearby(map_png):
         ax.text(item.get_width() + 2, item.get_y() + item.get_height() / 2, f"{value:.1f}%",
                 va="center", fontsize=10, color=INK)
     fig.suptitle("중마시장 · 입지·인근 이동", x=.02, y=.97, ha="left", fontsize=15, color=INK, fontweight="bold")
-    fig.savefig(FIGS / "fig_v4_2b_jungma_nearby.png", dpi=175, bbox_inches="tight", pad_inches=.2)
+    fig.savefig(FIGS / "fig_2b_jungma_nearby.png", dpi=175, bbox_inches="tight", pad_inches=.2)
     plt.close(fig)
 
 
@@ -964,7 +964,7 @@ def international(features, html_dir):
     nearby["dist_km"] = distance_km(nearby["위도"], nearby["경도"], center["위도"], center["경도"])
     nearby = nearby.loc[(nearby["dist_km"] <= 2) & (nearby["시장명"] != "국제시장")].copy()
     target = nearby["dist_km"].lt(0.6)
-    assert len(nearby) == 19 and target.sum() == 7
+    assert len(nearby) == 20 and target.sum() == 7
 
     lat0, lon0 = float(center["위도"]), float(center["경도"])
     m = folium.Map(location=[lat0, lon0], tiles="OpenStreetMap", width=1000, height=1000,
@@ -982,9 +982,9 @@ def international(features, html_dir):
     m.fit_bounds([[lat0 - dlat, lon0 - dlon], [lat0 + dlat, lon0 + dlon]], padding=(8, 8))
     legend = ('<span style="color:#d9545f">●</span> 국제시장　'
               '<span style="color:#c68c40">●</span> 시범 대상 7곳(약 0.5km 안)　'
-              '<span style="color:#176b87">●</span> 그 밖의 2km 안 시장 12곳')
+              '<span style="color:#176b87">●</span> 그 밖의 2km 안 시장 13곳')
     map_card(m, "국제시장권 · 반경 2km 안 분석 대상 시장", legend)
-    path = html_dir / "fig_v4_4b_international_nearby.html"
+    path = html_dir / "fig_4b_international_nearby.html"
     m.save(str(path))
     return path
 
@@ -1012,40 +1012,40 @@ def plot_international_nearby(map_png):
     ax_map = fig.add_subplot(gs[:, 0])
     ax_map.imshow(plt.imread(str(map_png)))
     ax_map.axis("off")
-    _nearby_bar(fig.add_subplot(gs[0, 1]), "쇼핑 OD 중 2km 안 출발", ["국제시장권", "전국 평균"], [41.1, 25.1])
-    _nearby_bar(fig.add_subplot(gs[1, 1]), "옆 동네 쇼핑여가 목적 도착 OD", ["남포동", "부평동", "전국 평균"], [31.1, 21.5, 5.9])
+    _nearby_bar(fig.add_subplot(gs[0, 1]), "쇼핑 OD 중 2km 안 출발", ["국제시장권", "전국 평균"], [41.1, 24.1])
+    _nearby_bar(fig.add_subplot(gs[1, 1]), "옆 동네 쇼핑여가 목적 도착 OD", ["남포동", "부평동", "전국 평균"], [31.1, 21.5, 5.7])
     fig.suptitle("국제시장권 · 거리·접근", x=.02, y=.97, ha="left", fontsize=15, color=INK, fontweight="bold")
-    fig.savefig(FIGS / "fig_v4_4b_international_nearby.png", dpi=175, bbox_inches="tight", pad_inches=.2)
+    fig.savefig(FIGS / "fig_4b_international_nearby.png", dpi=175, bbox_inches="tight", pad_inches=.2)
     plt.close(fig)
 
 
-# 신림 시장 4곳이 있는 행정동의 공개 요약값(일반일 38일). 전국은 시장 행 평균.
-SILLIM_DONGS = ["신사동", "신원동", "서림동", "난곡동"]
+# 신림 시장 3곳이 있는 행정동의 공개 요약값(일반일 38일). 전국은 시장 행 평균.
+SILLIM_DONGS = ["신사동", "서림동", "조원동"]
 SILLIM_SHARES = {
-    "도착 OD 중 귀가": ([82.2, 78.6, 91.0, 93.1], 55.7),
-    "체류 STAY 중 귀가": ([78.4, 83.5, 83.8, 89.3], 65.0),
+    "도착 OD 중 귀가": ([82.2, 91.0, 78.4], 55.8),
+    "체류 STAY 중 귀가": ([78.4, 83.8, 72.9], 65.1),
 }
-SILLIM_HOME_HOURS = {"신사동": [0.077501, 0.034217, 0.030877, 0.030745, 0.036933, 0.040562, 0.044097, 0.059259, 0.073802, 0.075233, 0.108492, 0.115234, 0.087275, 0.086147, 0.067306, 0.03232], "신원동": [0.060605, 0.034636, 0.036223, 0.035753, 0.043424, 0.044131, 0.046259, 0.063602, 0.084764, 0.086381, 0.093187, 0.09503, 0.087758, 0.079226, 0.074036, 0.034986], "서림동": [0.050458, 0.035224, 0.033072, 0.038074, 0.045998, 0.051827, 0.049904, 0.066195, 0.076841, 0.078539, 0.100591, 0.093952, 0.080037, 0.080428, 0.076969, 0.041891], "난곡동": [0.061915, 0.037413, 0.03613, 0.034995, 0.038149, 0.044457, 0.055213, 0.073302, 0.088688, 0.085471, 0.114736, 0.111514, 0.079804, 0.064291, 0.052947, 0.020975], "전국 평균": [0.069514, 0.033779, 0.028465, 0.031279, 0.038804, 0.045498, 0.051712, 0.067077, 0.087562, 0.108299, 0.130322, 0.091874, 0.076906, 0.066382, 0.050532, 0.021994]}
-SILLIM_HOME_EVENING = {"신사동": {"평일": 2370, "주말": 1866}, "신원동": {"평일": 3795, "주말": 3289}, "서림동": {"평일": 2569, "주말": 1938}, "난곡동": {"평일": 2411, "주말": 1750}}
+SILLIM_HOME_HOURS = {"신사동": [0.077501, 0.034217, 0.030877, 0.030745, 0.036933, 0.040562, 0.044097, 0.059259, 0.073802, 0.075233, 0.108492, 0.115234, 0.087275, 0.086147, 0.067306, 0.03232], "서림동": [0.050458, 0.035224, 0.033072, 0.038074, 0.045998, 0.051827, 0.049904, 0.066195, 0.076841, 0.078539, 0.100591, 0.093952, 0.080037, 0.080428, 0.076969, 0.041891], "조원동": [0.045718, 0.046544, 0.037328, 0.038194, 0.0391, 0.038637, 0.042919, 0.05717, 0.080777, 0.071487, 0.110567, 0.107143, 0.095645, 0.084267, 0.06995, 0.034555], "전국 평균": [0.06776, 0.033384, 0.028634, 0.031332, 0.038923, 0.045976, 0.052227, 0.067283, 0.087401, 0.107769, 0.13001, 0.092046, 0.077122, 0.066806, 0.05095, 0.022378]}
+SILLIM_HOME_EVENING = {"신사동": {"평일": 2370, "주말": 1866}, "서림동": {"평일": 2569, "주말": 1938}, "조원동": {"평일": 2244, "주말": 1820}}
 
 
 def plot_sillim_purpose():
-    """네 동의 귀가 목적 도착·체류 비중을 전국 평균과 비교한다."""
+    """세 동의 귀가 목적 도착·체류 비중을 전국 평균과 비교한다."""
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.7))
     for ax, (title, (values, national)) in zip(axes, SILLIM_SHARES.items()):
         _nearby_bar(ax, title, SILLIM_DONGS + ["전국 평균"], values + [national])
     fig.suptitle("신림 시장권 · 귀가 목적 도착·체류", x=.02, y=1.0, ha="left", fontsize=15, fontweight="bold", color=INK)
     fig.tight_layout()
-    fig.savefig(FIGS / "fig_v4_3a_sillim_purpose.png", dpi=175, bbox_inches="tight", pad_inches=.22)
+    fig.savefig(FIGS / "fig_3a_sillim_purpose.png", dpi=175, bbox_inches="tight", pad_inches=.22)
     plt.close(fig)
 
 
 def plot_sillim_map(map_png):
-    """시장 4곳과 소재 행정동 지도를 저장한다."""
+    """시장 3곳과 소재 행정동 지도를 저장한다."""
     fig, ax = plt.subplots(figsize=(8, 8))
     ax.imshow(plt.imread(str(map_png)))
     ax.axis("off")
-    fig.savefig(FIGS / "fig_v4_3b_sillim_map.png", dpi=175, bbox_inches="tight", pad_inches=.1)
+    fig.savefig(FIGS / "fig_3b_sillim_map.png", dpi=175, bbox_inches="tight", pad_inches=.1)
     plt.close(fig)
 
 
@@ -1081,7 +1081,7 @@ def plot_sillim_time():
     ax_bar.tick_params(axis="x", bottom=False, labelbottom=False)
     ax_bar.legend(frameon=False, fontsize=9, loc="lower right")
     fig.suptitle("신림 시장권 · 요일·시간", x=.07, y=1.0, ha="left", fontsize=15, color=INK, fontweight="bold")
-    fig.savefig(FIGS / "fig_v4_3c_sillim_time.png", dpi=175, bbox_inches="tight", pad_inches=.22)
+    fig.savefig(FIGS / "fig_3c_sillim_time.png", dpi=175, bbox_inches="tight", pad_inches=.22)
     plt.close(fig)
 
 
