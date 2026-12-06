@@ -1,7 +1,7 @@
-"""전통시장 유형과 대표 사례의 공개 근거 그림을 그리는 공통 함수.
+"""전통시장 유형과 대표 사례 그림을 그리는 공통 함수.
 
-입력 그림에는 공개 요약값이 사용된다. 원시 OD/STAY와 결합 특성표는
-이 모듈에 포함되지 않으며, 비공개 입력이 필요한 지도 함수는 경로를 받는다.
+입력은 저장된 요약값.
+지도 함수는 입력 경로를 인자로 받는다.
 """
 
 import html
@@ -60,7 +60,7 @@ CASE_COMPARISONS = {'구룡포시장': ['fig_1b_guryongpo_distance.png',
            '출발지 거리는 일반일 38일, 행정동 중심점 간 직선거리 · 접근시간은 연휴 포함 45일, 도착 인원 가중 이동시간']}
 
 def plot_case_comparison(case):
-    """저장된 공개 요약값으로 사례와 전국·유형 평균을 비교한다."""
+    """저장된 요약값으로 사례와 전국·유형 평균을 비교한다."""
     if case not in CASE_COMPARISONS:
         raise KeyError(case)
     return _case_comparison(*CASE_COMPARISONS[case])
@@ -125,7 +125,7 @@ def plot_type_counts(counts=None):
     fig.savefig(FIGS / "fig_0_type_counts.png", dpi=175, bbox_inches="tight", pad_inches=.25)
     plt.close(fig)
 
-# 공개 가능한 저장 요약값 (06 집계로 계산, 원자료는 포함하지 않음)
+# 저장된 요약값 (06 집계)
 STAY = pd.DataFrame([{'case': '중마시장',
   'case_label': '중마',
   'metric': '귀가 목적 STAY',
@@ -712,7 +712,7 @@ def _draw_guryongpo_weekend_ratios(ax, week):
 def _draw_jungma_daily_counts(ax, week):
     part = week.loc[week.measure.eq("쇼핑여가 목적 도착 OD")]
     assert len(part) == 7
-    # 건수는 비공개 원자료 값이고, 저장된 요일 지수의 주말/평일 비율과 맞는지만 확인한다.
+    # 건수는 원자료 값, 요일 지수 주말/평일 비율과 대조
     weekday = part.loc[part.day_of_week.lt(5)]
     weekend = part.loc[part.day_of_week.ge(5)]
     ratio = (np.average(weekend.daily_index, weights=weekend.observed_days)
@@ -730,7 +730,7 @@ def _draw_jungma_daily_counts(ax, week):
 
 
 def plot_time_weekday(case):
-    """공개 요약값으로 사례의 시간·요일 그림을 저장한다."""
+    """저장된 요약값으로 사례의 시간·요일 그림을 저장한다."""
     measure = TIME_PANELS[case]
     hours = HOUR.loc[HOUR.case.eq(case)]
     week = WEEK.loc[WEEK.case.eq(case)]
@@ -1019,7 +1019,7 @@ def plot_international_nearby(map_png):
     plt.close(fig)
 
 
-# 신림 시장 3곳이 있는 행정동의 공개 요약값(일반일 38일). 전국은 시장 행 평균.
+# 신림 시장 3곳이 있는 행정동 요약값 (일반일 38일). 전국은 시장 행 평균.
 SILLIM_DONGS = ["신사동", "서림동", "조원동"]
 SILLIM_SHARES = {
     "도착 OD 중 귀가": ([82.2, 91.0, 78.4], 55.8),
